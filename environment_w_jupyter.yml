@@ -6,7 +6,6 @@ dependencies:
   - asv
   - cartopy
   - click != 8.1.0
-  - dataretrieval
   - contextily
   - epiweeks4cf
   - filelock
