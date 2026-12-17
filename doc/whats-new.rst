@@ -150,6 +150,19 @@ Bug fixes
   stayed on, so the three disagreed within one run. The default is now
   applied after ``_set_options`` in all four.
   (:pull:`427`) By `James McCreight <https://github.com/jmccreight>`_.
+- :meth:`Control.from_yaml` and :meth:`Model.model_dict_from_yaml` (and so
+  :meth:`Model.from_yaml`) parsed yaml with PyYAML's ``yaml.Loader``, which
+  runs arbitrary Python named by a ``!!python/...`` tag in the file. They
+  now use ``yaml.safe_load``; a yaml file containing such a tag raises
+  ``yaml.constructor.ConstructorError``. :meth:`Control.to_yaml` wrote
+  such tags itself for options held as numpy arrays (the unused options of
+  a control loaded from a PRMS control file); it now writes with
+  ``yaml.safe_dump``, a numpy scalar as a Python scalar and a numpy array
+  as a list (a one-element array as its value). A control yaml written by
+  an earlier ``to_yaml`` that contains ``!!python`` tags no longer loads:
+  write it again, or replace the tagged values by hand. Reported by
+  Dilanka Kaushal Hewage.
+  (:issue:`428`, :pull:`426`) By `James McCreight <https://github.com/jmccreight>`_.
 - :class:`~utils.mmr_to_mf6_dfw.MmrToMf6Dfw` with ``bc_binary_files=True``
   failed in ``flopy.mf6.ModflowChfflw`` with ``Data list
   stress_period_data is an unsupported type: <class 'NoneType'>`` once

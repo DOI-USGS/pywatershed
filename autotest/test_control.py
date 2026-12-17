@@ -3,6 +3,7 @@ from datetime import datetime
 
 import numpy as np
 import pytest
+import yaml
 
 from pywatershed.base.control import Control
 from pywatershed.hydrology.prms_canopy import PRMSCanopy
@@ -211,8 +212,18 @@ def test_yaml_roundtrip(simulation, tmp_path):
     )
     yml_file = tmp_path / "control.yaml"
     ctl.to_yaml(yml_file)
+    assert "!!" not in yml_file.read_text()
     ctl_2 = Control.from_yaml(yml_file)
     np.testing.assert_equal(ctl.to_dict(), ctl_2.to_dict())
+
+
+@pytest.mark.domainless
+def test_from_yaml_rejects_python_tags(tmp_path):
+    # yaml.Loader would call the function named by the tag (issue 428)
+    yml_file = tmp_path / "control.yaml"
+    yml_file.write_text("!!python/object/apply:os.getcwd []\n")
+    with pytest.raises(yaml.constructor.ConstructorError):
+        Control.from_yaml(yml_file)
 
 
 def test_edit_times(simulation):
