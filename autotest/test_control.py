@@ -3,6 +3,7 @@ from datetime import datetime
 
 import numpy as np
 import pytest
+import yaml
 
 from pywatershed.base.control import Control
 from pywatershed.hydrology.prms_canopy import PRMSCanopy
@@ -227,3 +228,29 @@ def test_edit_times(simulation):
     assert ctl.init_time == new_init_time
     assert ctl.start_time == new_start_time
     assert ctl.end_time == new_end_time
+
+
+@pytest.mark.domainless
+def test_yaml_roundtrip_uses_portable_sequences(tmp_path):
+    input_dir = tmp_path / "inputs"
+    input_dir.mkdir()
+    names = ("albedo", "contrib_fraction")
+    control = Control(
+        start_time=np.datetime64("1979-01-03T00:00:00"),
+        end_time=np.datetime64("1979-01-05T00:00:00"),
+        time_step=np.timedelta64(24, "h"),
+        options={"input_dir": input_dir, "netcdf_output_var_names": names},
+    )
+    yaml_file = tmp_path / "control.yaml"
+    control.to_yaml(yaml_file)
+
+    with yaml_file.open(encoding="utf-8") as stream:
+        values = yaml.safe_load(stream)
+    assert values["netcdf_output_var_names"] == list(names)
+
+    restored = Control.from_yaml(yaml_file)
+    assert str(restored.options["input_dir"]) == str(input_dir)
+    assert restored.options["netcdf_output_var_names"] == list(names)
+    assert restored.start_time == control.start_time
+    assert restored.end_time == control.end_time
+    assert restored.time_step == control.time_step

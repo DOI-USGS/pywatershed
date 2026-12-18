@@ -619,6 +619,22 @@ class Control(Accessor):
 
         return control_dict
 
+    @staticmethod
+    def _yaml_data(value):
+        """Convert NumPy values to plain YAML data."""
+        if isinstance(value, np.ndarray):
+            value = value.tolist()
+        elif isinstance(value, np.generic):
+            value = value.item()
+
+        if isinstance(value, dict):
+            return {
+                key: Control._yaml_data(item) for key, item in value.items()
+            }
+        if isinstance(value, (list, tuple)):
+            return [Control._yaml_data(item) for item in value]
+        return value
+
     def to_yaml(self, yaml_file: Union[pl.Path, str]) -> None:
         """Export to a yaml file
 
@@ -645,7 +661,7 @@ class Control(Accessor):
 
         yaml_file = pl.Path(yaml_file)
         with open(yaml_file, "w") as file:
-            _ = yaml.dump(control_dict, file)
+            yaml.safe_dump(self._yaml_data(control_dict), file)
 
         assert yaml_file.exists()
         return None
@@ -685,10 +701,8 @@ class Control(Accessor):
         Returns:
             Control object
         """
-        import yaml
-
         with pl.Path(yaml_file).open("r") as file_stream:
-            control_dict = yaml.load(file_stream, Loader=yaml.Loader)
+            control_dict = yaml.safe_load(file_stream)
 
         start_time = np.datetime64(control_dict["start_time"])
         end_time = np.datetime64(control_dict["end_time"])
