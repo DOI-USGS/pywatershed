@@ -728,13 +728,18 @@ class Control(Accessor):
 
 
 def _np_to_plain(val):
-    """A numpy scalar or array as a Python scalar or list, which
-    yaml.safe_dump can write and yaml.safe_load can read back. A
-    one-element array becomes its value, as in Control.load_prms."""
+    """A numpy scalar or array as a Python scalar or list, also inside
+    a list, tuple or dict, which yaml.safe_dump can write and
+    yaml.safe_load can read back. A one-element array becomes its
+    value, as in Control.load_prms."""
     if isinstance(val, np.ndarray):
         return val.item() if val.size == 1 else val.tolist()
     if isinstance(val, np.generic):
         return val.item()
+    if isinstance(val, dict):
+        return {kk: _np_to_plain(vv) for kk, vv in val.items()}
+    if isinstance(val, (list, tuple)):
+        return [_np_to_plain(vv) for vv in val]
     return val
 
 
