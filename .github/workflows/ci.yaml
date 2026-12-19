@@ -299,8 +299,6 @@ jobs:
 
       - name: sagehen_5yr_no_cascades - fetch the oracle answer set and populate test_data
         working-directory: autotest
-        env:
-          GITHUB_TOKEN: ${{ secrets.PWS_ORACLE_TOKEN }}
         run: |
           python ../test_data/generate/oracle_fetch.py --domain=sagehen_5yr
           python ../test_data/generate/oracle_populate.py --domain=sagehen_5yr \
@@ -358,8 +356,6 @@ jobs:
 
       - name: sagehen_5yr_no_gw_cascades - fetch the oracle answer set and populate test_data
         working-directory: autotest
-        env:
-          GITHUB_TOKEN: ${{ secrets.PWS_ORACLE_TOKEN }}
         run: |
           python ../test_data/generate/oracle_fetch.py --domain=sagehen_5yr
           python ../test_data/generate/oracle_populate.py --domain=sagehen_5yr \
@@ -470,8 +466,6 @@ jobs:
 
       - name: sagehen_gridded_5yr - fetch the oracle answer set and populate test_data
         working-directory: autotest
-        env:
-          GITHUB_TOKEN: ${{ secrets.PWS_ORACLE_TOKEN }}
         run: |
           python ../test_data/generate/oracle_fetch.py --domain=sagehen_gridded_5yr
           python ../test_data/generate/oracle_populate.py --domain=sagehen_gridded_5yr \
@@ -579,8 +573,6 @@ jobs:
 
       - name: hru_1 - fetch the oracle answer set and populate test_data
         working-directory: autotest
-        env:
-          GITHUB_TOKEN: ${{ secrets.PWS_ORACLE_TOKEN }}
         run: |
           python ../test_data/generate/oracle_fetch.py --domain=hru_1
           python ../test_data/generate/oracle_populate.py --domain=hru_1 \
@@ -765,8 +757,6 @@ jobs:
 
       - name: drb_2yr all configs - fetch the oracle answer set and populate test_data
         working-directory: autotest
-        env:
-          GITHUB_TOKEN: ${{ secrets.PWS_ORACLE_TOKEN }}
         run: |
           python ../test_data/generate/oracle_fetch.py --domain=drb_2yr
           python ../test_data/generate/oracle_populate.py --domain=drb_2yr
@@ -974,8 +964,6 @@ jobs:
 
       - name: ucb_2yr_nhm - fetch the oracle answer set and populate test_data
         working-directory: autotest
-        env:
-          GITHUB_TOKEN: ${{ secrets.PWS_ORACLE_TOKEN }}
         run: |
           python ../test_data/generate/oracle_fetch.py --domain=ucb_2yr
           python ../test_data/generate/oracle_populate.py --domain=ucb_2yr \
@@ -1094,8 +1082,6 @@ jobs:
 
       - name: ucb_2yr_slow_tests - fetch the oracle answer set and populate test_data
         working-directory: autotest
-        env:
-          GITHUB_TOKEN: ${{ secrets.PWS_ORACLE_TOKEN }}
         run: |
           python ../test_data/generate/oracle_fetch.py --domain=ucb_2yr
           python ../test_data/generate/oracle_populate.py --domain=ucb_2yr \
@@ -1236,8 +1222,6 @@ jobs:
 
       - name: fgr_ag_2yr all configs - fetch the oracle answer set and populate test_data
         working-directory: autotest
-        env:
-          GITHUB_TOKEN: ${{ secrets.PWS_ORACLE_TOKEN }}
         run: |
           python ../test_data/generate/oracle_fetch.py --domain=fgr_ag_2yr
           python ../test_data/generate/oracle_populate.py --domain=fgr_ag_2yr \
@@ -1381,8 +1365,6 @@ jobs:
 
       - name: fgr_ag_2yr all configs - fetch the oracle answer set and populate test_data
         working-directory: autotest
-        env:
-          GITHUB_TOKEN: ${{ secrets.PWS_ORACLE_TOKEN }}
         run: |
           python ../test_data/generate/oracle_fetch.py --domain=fgr_ag_2yr
           python ../test_data/generate/oracle_populate.py --domain=fgr_ag_2yr \

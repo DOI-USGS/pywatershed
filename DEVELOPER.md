@@ -123,15 +123,9 @@ all formally encoded in `.github/workflows/ci.yaml` and
 CI does not compile PRMS. Each domain test job downloads its domain's pinned
 answer set from the pws-prms-oracle releases with
 `test_data/generate/oracle_fetch.py` and populates `test_data/` from it with
-`oracle_populate.py` (see Testing below). The oracle repository is internal,
-so the fetch step passes the `PWS_ORACLE_TOKEN` repository secret -- a
-classic personal access token with the `repo` scope, SSO-authorized for
-DOI-USGS -- as `GITHUB_TOKEN`. Two consequences:
-
-- `pull_request` runs from a fork do not receive secrets, so the domain jobs
-  of a fork PR fail at the fetch. Push feature branches to this repository.
-- When the token expires or is revoked, every domain job fails at the fetch.
-  Replace the secret with a new token (or drop it, once the oracle is public).
+`oracle_populate.py` (see Testing below). The oracle repository is public,
+so the fetch needs no token and the domain jobs also run for pull requests
+from forks.
 
 The downloaded assets are cached per domain and platform (`actions/cache`,
 keyed on `autotest/prms_oracle.toml`): a pin bump re-downloads, nothing else
@@ -208,17 +202,10 @@ Choose one.
 
 **A. Use a published release** (no compiler needed)
 
-The oracle repository is internal to DOI-USGS, so you need a GitHub
-token that can read it. Create a classic personal access token with the
-`repo` scope, authorize it for the DOI-USGS organization (SSO), and:
-
-```shell
-export GITHUB_TOKEN=<token>
-```
-
-`autotest/ci_local.sh` then downloads the pinned release assets into
+`autotest/ci_local.sh` downloads the pinned release assets into
 `test_data/.oracle/` (gitignored) the first time it runs. The pins are
-in `autotest/prms_oracle.toml`.
+in `autotest/prms_oracle.toml`. The oracle repository is public, so no
+GitHub token is needed.
 
 **B. Generate locally** (Fortran compiler needed)
 

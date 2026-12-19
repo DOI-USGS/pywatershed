@@ -87,8 +87,6 @@ jobs:
 
       - name: Fetch the oracle answer sets the notebooks read and populate test_data
         working-directory: autotest
-        env:
-          GITHUB_TOKEN: ${{ secrets.PWS_ORACLE_TOKEN }}
         run: |
           python ../test_data/generate/oracle_fetch.py --domain=drb_2yr --domain=ucb_2yr --domain=sagehen_5yr
           python ../test_data/generate/oracle_populate.py --domain=drb_2yr

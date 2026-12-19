@@ -67,8 +67,8 @@ The answers are produced in the oracle repository, not here. Setup is
 described in [`DEVELOPER.md`](../DEVELOPER.md), "Testing". In short:
 
 1. Answers come from either a published oracle release (downloaded by
-   `generate/oracle_fetch.py` into `test_data/.oracle/`; needs
-   `GITHUB_TOKEN`, the repository is internal) or a local oracle clone
+   `generate/oracle_fetch.py` into `test_data/.oracle/`; the repository
+   is public, no token needed) or a local oracle clone
    (`PWS_ORACLE_DIR` pointing at its `domains/`).
 2. `generate/oracle_populate.py` fills `test_data/<domain>/` from there.
 

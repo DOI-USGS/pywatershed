@@ -236,8 +236,7 @@ Internal changes
   and platform; ``test_data/generate/oracle_fetch.py`` downloads the pinned
   release assets (or ``PWS_ORACLE_DIR`` names a local oracle clone) and
   ``oracle_populate.py`` lays them out under ``test_data/``, which is now
-  gitignored. In CI the fetch authenticates with the ``PWS_ORACLE_TOKEN``
-  repository secret and the assets are cached per domain and platform.
+  gitignored. In CI the assets are cached per domain and platform.
   See DEVELOPER.md (Testing, CI) and ``test_data/README.md``.
   (:pull:`426`) By `James McCreight <https://github.com/jmccreight>`_.
 - The public API surface (exports, ``__init__`` signatures, declared

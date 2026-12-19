@@ -226,6 +226,30 @@ def test_from_yaml_rejects_python_tags(tmp_path):
         Control.from_yaml(yml_file)
 
 
+@pytest.mark.domainless
+def test_yaml_roundtrip_nested_numpy(tmp_path):
+    # numpy values inside a list are written as plain yaml (PR 429)
+    names = ["albedo", "contrib_fraction"]
+    ctl = Control(
+        start_time=np.datetime64("1979-01-03T00:00:00"),
+        end_time=np.datetime64("1979-01-05T00:00:00"),
+        time_step=np.timedelta64(24, "h"),
+        options={
+            "input_dir": tmp_path,
+            "netcdf_output_var_names": [np.str_(nn) for nn in names],
+        },
+    )
+    yml_file = tmp_path / "control.yaml"
+    ctl.to_yaml(yml_file)
+    assert "!!" not in yml_file.read_text()
+
+    ctl_2 = Control.from_yaml(yml_file)
+    assert ctl_2.options["netcdf_output_var_names"] == names
+    assert ctl_2.start_time == ctl.start_time
+    assert ctl_2.end_time == ctl.end_time
+    assert ctl_2.time_step == ctl.time_step
+
+
 def test_edit_times(simulation):
     ctl = Control.load_prms(
         simulation["control_file"], warn_unused_options=False

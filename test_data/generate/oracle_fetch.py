@@ -13,11 +13,11 @@ oracle's domains/ and is what oracle_populate.py reads when
 PWS_ORACLE_DIR is unset. Unpacked files are made read-only (0o444), as
 in the oracle.
 
-The oracle repository is private (GitHub "internal"), so GITHUB_TOKEN
-must hold a token that can read it; assets are then fetched through the
-GitHub API. Without a token the public release URL is tried, which works
-only if the repository is public. --source names a directory holding
-the assets instead (for testing, or an offline copy).
+The oracle repository is public, so no token is needed: assets are
+downloaded from the public release URL. If GITHUB_TOKEN is set (and not
+empty), assets are fetched through the GitHub API with that token
+instead, which a private --repo needs. --source names a directory
+holding the assets instead (for testing, or an offline copy).
 """
 
 import argparse
