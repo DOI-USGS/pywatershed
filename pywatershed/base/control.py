@@ -639,13 +639,13 @@ class Control(Accessor):
             if kk in control_dict.keys():
                 msg = "Control option keys collide with non-option keys"
                 raise ValueError(msg)
-            control_dict[kk] = vv
+            control_dict[kk] = _np_to_plain(vv)
 
         del control_dict["options"]
 
         yaml_file = pl.Path(yaml_file)
         with open(yaml_file, "w") as file:
-            _ = yaml.dump(control_dict, file)
+            _ = yaml.safe_dump(control_dict, file)
 
         assert yaml_file.exists()
         return None
@@ -688,7 +688,7 @@ class Control(Accessor):
         import yaml
 
         with pl.Path(yaml_file).open("r") as file_stream:
-            control_dict = yaml.load(file_stream, Loader=yaml.Loader)
+            control_dict = yaml.safe_load(file_stream)
 
         start_time = np.datetime64(control_dict["start_time"])
         end_time = np.datetime64(control_dict["end_time"])
@@ -725,6 +725,17 @@ class Control(Accessor):
         diff_dicts(self.__dict__, other.__dict__, ["options"])
         diff_dicts(self.options, other.options)
         return
+
+
+def _np_to_plain(val):
+    """A numpy scalar or array as a Python scalar or list, which
+    yaml.safe_dump can write and yaml.safe_load can read back. A
+    one-element array becomes its value, as in Control.load_prms."""
+    if isinstance(val, np.ndarray):
+        return val.item() if val.size == 1 else val.tolist()
+    if isinstance(val, np.generic):
+        return val.item()
+    return val
 
 
 class OptsDict(dict):

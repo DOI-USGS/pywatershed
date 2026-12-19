@@ -733,7 +733,7 @@ class Model:
         import pywatershed
 
         with pl.Path(yaml_file).open("r") as file_stream:
-            model_dict = yaml.load(file_stream, Loader=yaml.Loader)
+            model_dict = yaml.safe_load(file_stream)
 
         for key, val in model_dict.items():
             if isinstance(val, str):

@@ -35,7 +35,7 @@ def load_yaml_file(the_file: pl.Path) -> dict:
 
     """
     with pl.Path(the_file).open("r") as file_stream:
-        data = yaml.load(file_stream, Loader=yaml.Loader)
+        data = yaml.safe_load(file_stream)
     return data
 
 
