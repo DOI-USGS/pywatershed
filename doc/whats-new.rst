@@ -154,7 +154,7 @@ Bug fixes
   ``_parse_parameter`` now requires the value count to equal the product of
   the declared dimensions, leaving a single value alone so that scalar
   broadcast still works.
-  (:pull:`XXX`) By `Arpit Jain <https://github.com/arpitjain099>`_.
+  (:pull:`431`) By `Arpit Jain <https://github.com/arpitjain099>`_.
 - :class:`PRMSRunoff` and :class:`PRMSRunoffAg` ran with depression storage
   off whenever ``dprst_flag`` came from neither the constructor nor the
   control (e.g. a model built from a yaml or dict without a PRMS control
