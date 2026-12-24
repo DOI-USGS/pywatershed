@@ -481,4 +481,18 @@ class PrmsFile:
             )
         if len(shape) == 2:
             arr = arr.reshape(shape)
+        elif len_array != 1 and len_array != int(np.prod(shape, dtype=int)):
+            # A 2-D parameter is validated above by the reshape, which raises
+            # if the value count disagrees with the declared dimensions. The
+            # other ranks had no such check, so an inconsistent value count
+            # slipped through and was later bound to whichever dimension
+            # happened to match the count. Enforce the same agreement here.
+            # len_array == 1 is left alone: a single value is a legitimate
+            # scalar that expand_scalar_to_dims broadcasts to full size.
+            raise ValueError(
+                f"Error on line {self.line_number} in PRMS input file "
+                + f"'{self.file_object.name}': parameter declares dimensions "
+                + f"{dim_names} ({int(np.prod(shape, dtype=int))} values) "
+                + f"but provides {len_array} values."
+            )
         return arr, dim_names

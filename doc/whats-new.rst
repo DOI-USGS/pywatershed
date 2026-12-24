@@ -141,6 +141,20 @@ Breaking Changes
 
 Bug fixes
 ~~~~~~~~~
+- :meth:`parameters.PrmsParameters.load` silently accepted a parameter whose
+  value count disagreed with its declared dimensions when the parameter was
+  not two dimensional. A two dimensional parameter is validated by the
+  ``reshape`` in ``PrmsFile._parse_parameter``, which raises when the count is
+  wrong, but parameters of other ranks had no such check, so the values were
+  carried past the reader and later bound to whichever dimension happened to
+  match the count. A parameter declared over one dimension but given a count
+  matching a second metadata dimension (for example ``padj_rn``, whose
+  metadata dimensions are ``(nrain, nmonth)``, written with twelve values
+  under ``nrain``) loaded without error bound to ``nmonth``.
+  ``_parse_parameter`` now requires the value count to equal the product of
+  the declared dimensions, leaving a single value alone so that scalar
+  broadcast still works.
+  (:pull:`431`) By `Arpit Jain <https://github.com/arpitjain099>`_.
 - :class:`PRMSRunoff` and :class:`PRMSRunoffAg` ran with depression storage
   off whenever ``dprst_flag`` came from neither the constructor nor the
   control (e.g. a model built from a yaml or dict without a PRMS control
